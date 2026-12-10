@@ -393,8 +393,7 @@ impl NetGraph {
         }
 
         let mut metal: HashMap<u32, Collected> = HashMap::new();
-        for i in 0..self.conductors.len() {
-            let c = &self.conductors[i];
+        for (i, c) in self.conductors.iter().enumerate() {
             if !c.is_routing || !live(i) {
                 continue; // cut layers carry connection, not antenna metal
             }
